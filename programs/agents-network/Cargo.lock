@@ -565,7 +565,7 @@ dependencies = [
  "bitflags 2.11.1",
  "cexpr",
  "clang-sys",
- "itertools 0.11.0",
+ "itertools 0.13.0",
  "log",
  "prettyplease",
  "proc-macro2",
@@ -4375,7 +4375,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5396,7 +5396,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5507,9 +5507,9 @@ dependencies = [
 
 [[package]]
 name = "sails-client-gen"
-version = "0.10.3"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "941aca2cd63af5f2bc54de5a8b6e7ccbef185e66ec63f49a1f5b65b8cc3ef70b"
+checksum = "e6cb372783341d71c151cd77797cf9c19c4b4db834079fc60662c61f5948f348"
 dependencies = [
  "anyhow",
  "convert_case 0.7.1",
@@ -5519,10 +5519,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "sails-idl-gen"
-version = "0.10.3"
+name = "sails-idl-embed"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b171b2e843b17426d710ac81f1ebbb110925e7d4a5bed35438fd223311e18916"
+checksum = "f8251318e033c7e46ad536a74e9543df747375557f237deb8b4ce424179c90e7"
+dependencies = [
+ "flate2",
+ "tempfile",
+ "thiserror 2.0.18",
+ "wasm-encoder 0.230.0",
+ "wasmparser 0.230.0",
+]
+
+[[package]]
+name = "sails-idl-gen"
+version = "0.10.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "66adda09ec69160e523815e5e168870f1580531f1a3758a6e6915cc45c4c6801"
 dependencies = [
  "convert_case 0.7.1",
  "gprimitives",
@@ -5536,18 +5549,18 @@ dependencies = [
 
 [[package]]
 name = "sails-idl-meta"
-version = "0.10.3"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a08a7baa9a55082fb2d8edd614012113c802e926e70b52ebd014e5fdf978f8f0"
+checksum = "6c95f45c1067065ebc1cb06cf4e04c3188d80811be775f9e1943783545037395"
 dependencies = [
  "scale-info",
 ]
 
 [[package]]
 name = "sails-idl-parser"
-version = "0.10.3"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75ab73fd4a8c540870742966ef9f7ee9542f001af029d740ea3d546088911dac"
+checksum = "d48e590bb99b43606fc3c6fc9c1eec677bfda69cd07dcf001574379d5219db88"
 dependencies = [
  "lalrpop",
  "lalrpop-util",
@@ -5557,9 +5570,9 @@ dependencies = [
 
 [[package]]
 name = "sails-macros"
-version = "0.10.3"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9227c3389aba790b7cbecc31bf8bcc230239d062e4f7226927ebc615b28df2e0"
+checksum = "bc0f1ae95217acfa3de0272060d17fee0e28efba8eac9e133ab2bc69e8d85435"
 dependencies = [
  "proc-macro-error",
  "sails-macros-core",
@@ -5567,9 +5580,9 @@ dependencies = [
 
 [[package]]
 name = "sails-macros-core"
-version = "0.10.3"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "701b049a68f4824a1cce3779295b73ab4e3c0c768ea24d8da61dd365a6c3e992"
+checksum = "759250abb4c070c798f159c9fda3ea2c8b6ffe0fe5d096fdf1f5aa2b8b619041"
 dependencies = [
  "convert_case 0.7.1",
  "parity-scale-codec",
@@ -5581,9 +5594,9 @@ dependencies = [
 
 [[package]]
 name = "sails-rs"
-version = "0.10.3"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "37e94f487eb9c0f27c519d6f4e0141f9fb7c6b0f29c51f2fdef3b6a271175cf1"
+checksum = "e3666ba4b6b3d2ca138007d1a22b194ee6422c89aff3fe33a2230c898b843ab2"
 dependencies = [
  "convert_case 0.7.1",
  "futures",
@@ -5602,6 +5615,7 @@ dependencies = [
  "paste",
  "pin-project-lite",
  "sails-client-gen",
+ "sails-idl-embed",
  "sails-idl-gen",
  "sails-idl-meta",
  "sails-macros",
@@ -7116,7 +7130,7 @@ dependencies = [
  "getrandom 0.4.2",
  "once_cell",
  "rustix 1.1.4",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8182,7 +8196,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "808198a69b5a0535583370a51d459baa14261dfab04800c4864ee9e1a14346ed"
 dependencies = [
  "bitflags 2.11.1",
+ "hashbrown 0.15.5",
  "indexmap 2.14.0",
+ "semver",
+ "serde",
 ]
 
 [[package]]
